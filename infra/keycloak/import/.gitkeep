@@ -1,0 +1,2 @@
+# This file exists only to keep the `import/` directory in git.
+# Drop realm export .json files here — they will be imported on first Keycloak start.

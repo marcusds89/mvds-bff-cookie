@@ -1,0 +1,104 @@
+# Docker Compose for mvds-cookie local development
+#
+# Services:
+#   - postgres-app       → PostgreSQL dedicated to the .NET application (port 5432)
+#   - postgres-keycloak  → PostgreSQL dedicated to Keycloak (port 5433)
+#   - keycloak           → Keycloak 26 in dev mode (HTTP only, port 8080)
+#
+# Data persistence:
+#   All Postgres data lives in NAMED volumes. Stopping containers with
+#   `docker compose down` preserves data. Data is only lost when you run
+#   `docker compose down -v` explicitly.
+#
+# Quick start:
+#   1. Copy .env.example to .env and adjust passwords.
+#   2. docker compose up -d
+#   3. Keycloak admin: http://localhost:8080  (user/pass from .env)
+#   4. App DB:       localhost:5432  db=mvds_cookie
+#   5. Keycloak DB:  localhost:5433  db=keycloak
+
+services:
+  postgres-app:
+    image: postgres:16-alpine
+    container_name: mvds-cookie-postgres-app
+    environment:
+      POSTGRES_DB: mvds_cookie
+      POSTGRES_USER: ${POSTGRES_APP_USER:-mvds_cookie}
+      POSTGRES_PASSWORD: ${POSTGRES_APP_PASSWORD:-change_me_local_only}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-app-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_APP_USER:-mvds_cookie} -d mvds_cookie"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - mvds-cookie
+
+  postgres-keycloak:
+    image: postgres:16-alpine
+    container_name: mvds-cookie-postgres-keycloak
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: ${POSTGRES_KC_USER:-keycloak}
+      POSTGRES_PASSWORD: ${POSTGRES_KC_PASSWORD:-change_me_local_only}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-keycloak-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_KC_USER:-keycloak} -d keycloak"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - mvds-cookie
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    container_name: mvds-cookie-keycloak
+    command: start-dev --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres-keycloak:5432/keycloak
+      KC_DB_USERNAME: ${POSTGRES_KC_USER:-keycloak}
+      KC_DB_PASSWORD: ${POSTGRES_KC_PASSWORD:-change_me_local_only}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+    ports:
+      - "8080:8080"   # Keycloak UI + API
+      - "9000:9000"   # management / health / metrics
+    depends_on:
+      postgres-keycloak:
+        condition: service_healthy
+    volumes:
+      # Realm import on first start (export realms into this folder)
+      - ./infra/keycloak/import:/opt/keycloak/data/import:ro
+      # Custom theme mount — enable after react-frontend implements the theme.
+      # The theme must follow the folder structure ./keycloak-theme/<theme-name>/...
+      # - ./keycloak-theme:/opt/keycloak/themes/custom:ro
+    restart: unless-stopped
+    networks:
+      - mvds-cookie
+
+volumes:
+  postgres-app-data:
+    name: mvds-cookie-postgres-app-data
+  postgres-keycloak-data:
+    name: mvds-cookie-postgres-keycloak-data
+
+networks:
+  mvds-cookie:
+    name: mvds-cookie
+    driver: bridge
