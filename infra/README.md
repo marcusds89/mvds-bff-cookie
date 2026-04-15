@@ -32,12 +32,17 @@ docker compose ps
 
 Serviços expostos:
 
-| Serviço             | Host                    | Porta | Credenciais |
-|---------------------|-------------------------|-------|-------------|
-| Postgres (app)      | `localhost`             | 5432  | `.env`      |
-| Postgres (keycloak) | `localhost`             | 5433  | `.env`      |
-| Keycloak            | http://localhost:8080   | 8080  | `.env`      |
-| Keycloak mgmt       | http://localhost:9000   | 9000  | —           |
+| Serviço             | Host                    | Porta host | Porta container | Credenciais |
+|---------------------|-------------------------|------------|-----------------|-------------|
+| Postgres (app)      | `localhost`             | **5442**   | 5432            | `.env`      |
+| Postgres (keycloak) | `localhost`             | **5443**   | 5432            | `.env`      |
+| Keycloak            | http://localhost:8090   | **8090**   | 8080            | `.env`      |
+| Keycloak mgmt       | http://localhost:9010   | **9010**   | 9000            | —           |
+
+> As portas do host são offsetadas em **+10** das convencionais para evitar colisão
+> com outros stacks locais. Dentro da rede Docker `mvds-cookie`, os serviços continuam
+> se falando nas portas-padrão (5432 / 8080) — o offset é transparente entre containers.
+> Backend .NET e frontend React (rodando no host) devem usar as portas **host** (5442 etc).
 
 ### Persistência de dados
 

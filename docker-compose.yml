@@ -1,9 +1,14 @@
 # Docker Compose for mvds-cookie local development
 #
 # Services:
-#   - postgres-app       → PostgreSQL dedicated to the .NET application (port 5432)
-#   - postgres-keycloak  → PostgreSQL dedicated to Keycloak (port 5433)
-#   - keycloak           → Keycloak 26 in dev mode (HTTP only, port 8080)
+#   - postgres-app       → PostgreSQL dedicated to the .NET application (host port 5442)
+#   - postgres-keycloak  → PostgreSQL dedicated to Keycloak (host port 5443)
+#   - keycloak           → Keycloak 26 in dev mode (HTTP only, host port 8090)
+#
+# Host ports are offset by +10 from the defaults (5432/5433 → 5442/5443, 8080 → 8090,
+# 9000 → 9010) to avoid collision with other local stacks. Container-internal ports
+# remain the conventional defaults — services talk to each other on the Docker network
+# using 5432/8080, so the offset is transparent between containers.
 #
 # Data persistence:
 #   All Postgres data lives in NAMED volumes. Stopping containers with
@@ -13,9 +18,9 @@
 # Quick start:
 #   1. Copy .env.example to .env and adjust passwords.
 #   2. docker compose up -d
-#   3. Keycloak admin: http://localhost:8080  (user/pass from .env)
-#   4. App DB:       localhost:5432  db=mvds_cookie
-#   5. Keycloak DB:  localhost:5433  db=keycloak
+#   3. Keycloak admin: http://localhost:8090  (user/pass from .env)
+#   4. App DB:       localhost:5442  db=mvds_cookie
+#   5. Keycloak DB:  localhost:5443  db=keycloak
 
 services:
   postgres-app:
@@ -26,7 +31,7 @@ services:
       POSTGRES_USER: ${POSTGRES_APP_USER:-mvds_cookie}
       POSTGRES_PASSWORD: ${POSTGRES_APP_PASSWORD:-change_me_local_only}
     ports:
-      - "5432:5432"
+      - "5442:5432"
     volumes:
       - postgres-app-data:/var/lib/postgresql/data
     healthcheck:
@@ -47,7 +52,7 @@ services:
       POSTGRES_USER: ${POSTGRES_KC_USER:-keycloak}
       POSTGRES_PASSWORD: ${POSTGRES_KC_PASSWORD:-change_me_local_only}
     ports:
-      - "5433:5432"
+      - "5443:5432"
     volumes:
       - postgres-keycloak-data:/var/lib/postgresql/data
     healthcheck:
@@ -77,8 +82,8 @@ services:
       KC_HTTP_ENABLED: "true"
       KC_PROXY_HEADERS: xforwarded
     ports:
-      - "8080:8080"   # Keycloak UI + API
-      - "9000:9000"   # management / health / metrics
+      - "8090:8080"   # Keycloak UI + API (host 8090 → container 8080)
+      - "9010:9000"   # management / health / metrics (host 9010 → container 9000)
     depends_on:
       postgres-keycloak:
         condition: service_healthy
