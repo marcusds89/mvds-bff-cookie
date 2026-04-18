@@ -1,0 +1,105 @@
+{
+  "realm": "mvds-cookie",
+  "displayName": "MVDS Cookie",
+  "displayNameHtml": "",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "registrationEmailAsUsername": false,
+  "rememberMe": true,
+  "verifyEmail": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "accessTokenLifespan": 300,
+  "accessTokenLifespanForImplicitFlow": 900,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "offlineSessionIdleTimeout": 2592000,
+  "offlineSessionMaxLifespanEnabled": false,
+  "revokeRefreshToken": true,
+  "refreshTokenMaxReuse": 0,
+  "defaultSignatureAlgorithm": "RS256",
+  "loginTheme": "mvds",
+  "accountTheme": "mvds",
+  "emailTheme": "mvds",
+  "internationalizationEnabled": true,
+  "supportedLocales": ["pt-BR", "en"],
+  "defaultLocale": "pt-BR",
+  "roles": {
+    "realm": [
+      {
+        "name": "portal-user",
+        "description": "Papel padrão de usuário do portal (mvds-cookie). Todos os usuários autenticados recebem este papel. Granularidades adicionais (admin, auditor, etc.) são adições de features posteriores."
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "mvds-cookie-portal",
+      "name": "MVDS Cookie Portal (SPA)",
+      "description": "SPA React do portal mvds-cookie — client público com PKCE. Direct Access Grants propositalmente desabilitado (ADR-0001).",
+      "enabled": true,
+      "alwaysDisplayInConsole": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "frontchannelLogout": true,
+      "surrogateAuthRequired": false,
+      "redirectUris": [
+        "http://localhost:5173/*",
+        "http://localhost:5173/auth/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/",
+        "backchannel.logout.session.required": "true",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "oidc.ciba.grant.enabled": "false"
+      },
+      "defaultClientScopes": [
+        "profile",
+        "email",
+        "roles",
+        "web-origins",
+        "acr"
+      ],
+      "optionalClientScopes": [
+        "offline_access"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "dev",
+      "email": "dev@mvds-cookie.local",
+      "firstName": "Dev",
+      "lastName": "Portal",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "portal-user"
+      ],
+      "requiredActions": [],
+      "notBefore": 0,
+      "groups": []
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+/* MVDS Cookie Keycloak Login Theme
+   All values reference CSS variables from tokens.css.
+   No literal colors allowed. */
+
+/* ========== Base ========== */
+html {
+  font-family: var(--font-family-sans);
+  background-color: var(--color-surface-base);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-surface-base);
+  margin: 0;
+  padding: 0;
+}
+
+/* Override Keycloak default styles */
+#kc-header { display: none; }
+#kc-content { margin: 0; padding: 0; }
+
+/* ========== Layout ========== */
+#kc-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+#kc-form-wrapper {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--color-surface-raised);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+/* ========== Logo ========== */
+.mvds-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.mvds-logo {
+  color: var(--color-text-primary);
+  flex-shrink: 0;
+}
+
+.mvds-wordmark {
+  font-size: 28.8px; /* 48 * 0.6 */
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+/* ========== Title ========== */
+.mvds-login-title {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  text-align: center;
+  margin: 0 0 24px 0;
+}
+
+/* ========== Alert ========== */
+.mvds-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+.mvds-alert-error {
+  border: 1px solid var(--color-state-danger);
+  background-color: var(--color-state-danger-bg);
+}
+
+.mvds-alert-icon {
+  flex-shrink: 0;
+  color: var(--color-state-danger);
+  margin-top: 2px;
+}
+
+.mvds-alert-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-primary);
+}
+
+/* ========== Form fields ========== */
+.mvds-field {
+  margin-bottom: 16px;
+}
+
+.mvds-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+}
+
+.mvds-required {
+  color: var(--color-state-danger);
+  margin-left: 4px;
+}
+
+.mvds-input-wrapper {
+  position: relative;
+}
+
+.mvds-input {
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 0 16px;
+  font-size: 16px;
+  line-height: 24px;
+  font-family: var(--font-family-sans);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-base);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 120ms cubic-bezier(0.2, 0, 0, 1),
+              box-shadow 120ms cubic-bezier(0.2, 0, 0, 1);
+  box-sizing: border-box;
+}
+
+.mvds-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.mvds-input:hover {
+  border-color: var(--color-border-default-hover);
+}
+
+.mvds-input:focus-visible {
+  border-color: var(--color-accent-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+.mvds-input[aria-invalid="true"] {
+  border-color: var(--color-state-danger);
+}
+
+.mvds-input[aria-invalid="true"]:focus-visible {
+  box-shadow: var(--shadow-focus-danger);
+}
+
+.mvds-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--color-surface-sunken);
+}
+
+.mvds-input-password {
+  padding-right: 44px;
+}
+
+/* ========== Password toggle ========== */
+.mvds-password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 120ms;
+}
+
+.mvds-password-toggle:hover {
+  color: var(--color-text-primary);
+}
+
+.mvds-password-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ========== Links ========== */
+.mvds-forgot-link-container {
+  text-align: right;
+  margin-bottom: 24px;
+  margin-top: -8px;
+}
+
+.mvds-link {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-text-link);
+  text-decoration: none;
+  transition: color 120ms;
+}
+
+.mvds-link:hover {
+  color: var(--color-text-link-hover);
+  text-decoration: underline;
+}
+
+.mvds-link:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+/* ========== Buttons ========== */
+.mvds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-family: var(--font-family-sans);
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1);
+  outline: none;
+}
+
+.mvds-btn:focus-visible {
+  box-shadow: var(--shadow-focus);
+}
+
+.mvds-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.mvds-btn-primary {
+  background-color: var(--color-accent-primary);
+  color: var(--color-text-on-primary);
+}
+
+.mvds-btn-primary:hover {
+  background-color: var(--color-accent-primary-hover);
+}
+
+.mvds-btn-primary:active {
+  background-color: var(--color-accent-primary-active);
+}
+
+.mvds-btn-lg {
+  height: 48px;
+  padding: 0 20px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.mvds-btn-full {
+  width: 100%;
+}
+
+.mvds-submit-container {
+  margin-top: 8px;
+}
+
+/* ========== Footer ========== */
+#kc-info-wrapper {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* ========== Reduced motion ========== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========== Mobile ========== */
+@media (max-width: 767px) {
+  #kc-form-wrapper {
+    padding: 24px;
+  }
+
+  .mvds-login-title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .mvds-wordmark {
+    font-size: 16.8px; /* 28 * 0.6 */
+  }
+
+  .mvds-logo {
+    height: 28px;
+    width: 28px;
+  }
+}

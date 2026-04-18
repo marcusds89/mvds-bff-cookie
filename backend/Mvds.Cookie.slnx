@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Mvds.Cookie.Api/Mvds.Cookie.Api.csproj" />
+    <Project Path="src/Mvds.Cookie.Application/Mvds.Cookie.Application.csproj" />
+    <Project Path="src/Mvds.Cookie.Domain/Mvds.Cookie.Domain.csproj" />
+    <Project Path="src/Mvds.Cookie.Infrastructure/Mvds.Cookie.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Mvds.Cookie.Api.Tests/Mvds.Cookie.Api.Tests.csproj" />
+    <Project Path="tests/Mvds.Cookie.Application.Tests/Mvds.Cookie.Application.Tests.csproj" />
+    <Project Path="tests/Mvds.Cookie.Domain.Tests/Mvds.Cookie.Domain.Tests.csproj" />
+    <Project Path="tests/Mvds.Cookie.Infrastructure.Tests/Mvds.Cookie.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

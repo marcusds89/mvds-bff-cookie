@@ -1,0 +1,5 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>MVDS Cookie</title>
+  <path d="M4 28V4l12 8L28 4v24l-12-8L4 28z" fill="currentColor" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="16" cy="16" r="5" fill="var(--color-accent-primary-soft, #60A5FA)"/>
+</svg>
